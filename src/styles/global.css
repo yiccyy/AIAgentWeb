@@ -1,0 +1,139 @@
+:root {
+  color: #1f2329;
+  background: #f7f7f7;
+  font-family: "Avenir Next", "Noto Sans SC", "PingFang SC", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --color-primary: #242424;
+  --color-primary-deep: #000000;
+  --color-user-message: #4d6fe8;
+  --color-user-message-deep: #3555c9;
+  --color-ink: #1f2329;
+  --color-text: #1f2329;
+  --color-muted: #737373;
+  --color-canvas: #f7f7f7;
+  --color-surface: #ffffff;
+  --color-border: #e1e1e1;
+  --color-success: #555555;
+  --color-processing: #6b6b6b;
+  --color-soft-surface: #f5f5f5;
+  --color-panel-surface: #eeeeee;
+  --color-info-surface: #f2f2f2;
+  --color-info-border: #d4d4d4;
+  --color-warning: #666666;
+  /* 收起态导航 hover 使用可见的中性灰，确保浅色画布上有明确反馈。 */
+  --color-navigation-hover: #dedede;
+  /* 三个收起态入口共用同一交互面板尺寸，避免 hover 背景宽度不一致。 */
+  --sidebar-icon-button-size: 40px;
+  --sidebar-icon-button-radius: 12px;
+  --shadow-level-1: 0 12px 32px rgb(31 35 41 / 6%);
+  --shadow-level-2: 0 22px 60px rgb(31 35 41 / 10%);
+  /* 导航图标使用独立的轻阴影，避免 hover 背景形成突兀的选中块。 */
+  --shadow-navigation-hover: 0 8px 20px rgb(31 35 41 / 12%);
+  --motion-standard: 220ms cubic-bezier(0.2, 0, 0, 1);
+  --radius-small: 8px;
+  --radius-medium: 14px;
+  --radius-large: 22px;
+  --content-width: 1480px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--color-canvas);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.page-frame {
+  display: grid;
+  gap: 24px;
+  animation: page-enter var(--motion-standard) both;
+}
+
+.page-heading h2.ant-typography {
+  margin: 0 0 6px;
+  color: var(--color-text);
+  font-size: clamp(26px, 3vw, 34px);
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+}
+
+.page-heading p.ant-typography {
+  max-width: 680px;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 15px;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.connection-notice {
+  border: 1px solid #d6d6d6;
+  background: #f4f4f4;
+}
+
+.route-loading {
+  display: grid;
+  min-height: 100vh;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+}
+
+.surface-card {
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-medium) !important;
+  background: var(--color-surface) !important;
+  box-shadow: var(--shadow-level-1);
+}
+
+:focus-visible {
+  outline: 3px solid rgb(36 36 36 / 24%);
+  outline-offset: 2px;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-heading {
+    align-items: flex-start !important;
+    flex-direction: column;
+  }
+}

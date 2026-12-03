@@ -1,0 +1,509 @@
+.app-shell {
+  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--color-canvas);
+}
+
+.app-sider {
+  position: sticky !important;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  /* 侧栏与聊天画布使用同一背景色，让会话列表和主内容形成连续的工作区。 */
+  background: var(--color-canvas) !important;
+}
+
+.app-sider.ant-layout-sider-collapsed {
+  flex: 0 0 72px !important;
+  max-width: 72px !important;
+  min-width: 72px !important;
+  width: 72px !important;
+}
+
+.app-sider .ant-layout-sider-children {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 72px;
+  padding: 0 22px;
+  color: var(--color-text);
+}
+
+.mobile-sider-close {
+  display: none !important;
+}
+
+.brand-copy {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+
+.brand-copy small {
+  color: var(--color-text);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.brand-mark-button {
+  display: grid;
+  width: var(--sidebar-icon-button-size);
+  height: var(--sidebar-icon-button-size);
+  min-width: var(--sidebar-icon-button-size);
+  max-width: var(--sidebar-icon-button-size);
+  flex: 0 0 var(--sidebar-icon-button-size);
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sidebar-icon-button-radius);
+  background: transparent;
+  box-shadow: none;
+  color: #202124;
+  font-size: 19px;
+  aspect-ratio: 1;
+  transition: color var(--motion-standard), box-shadow var(--motion-standard);
+}
+
+.brand-mark-button:hover {
+  color: #202124 !important;
+  background: var(--color-navigation-hover) !important;
+  box-shadow: var(--shadow-navigation-hover) !important;
+}
+
+.sidebar-rail .brand-mark-button {
+  display: grid;
+  width: var(--sidebar-icon-button-size);
+  height: var(--sidebar-icon-button-size);
+  min-width: var(--sidebar-icon-button-size);
+  max-width: var(--sidebar-icon-button-size);
+  flex: 0 0 var(--sidebar-icon-button-size);
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* 收起状态复用品牌按钮作为展开入口，固定图标避免 hover 时发生替换闪烁。 */
+.sidebar-rail-logo-surface {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border-radius: var(--sidebar-icon-button-radius);
+  background: transparent;
+  color: #202124;
+  font-size: 17px;
+  aspect-ratio: 1;
+}
+
+/* 展开状态的功能入口按纵向导航排列，新建会话与知识库保持同级。 */
+.sidebar-primary-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 12px 18px;
+}
+
+.sidebar-nav-item {
+  display: flex;
+  width: 100%;
+  height: 40px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--color-muted);
+  background: transparent;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--motion-standard), background var(--motion-standard);
+}
+
+.sidebar-nav-item:hover,
+.sidebar-nav-item:focus-visible,
+.sidebar-nav-item.is-active {
+  color: var(--color-primary);
+  background: #eeeeee;
+}
+
+.sidebar-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  font-size: 16px;
+}
+
+.brand-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+
+.sidebar-action-button {
+  display: inline-flex;
+  width: var(--sidebar-icon-button-size);
+  height: var(--sidebar-icon-button-size);
+  min-width: var(--sidebar-icon-button-size);
+  max-width: var(--sidebar-icon-button-size);
+  flex: 0 0 var(--sidebar-icon-button-size);
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: var(--sidebar-icon-button-radius);
+  color: var(--color-muted) !important;
+  font-size: 18px;
+  transition: color var(--motion-standard), box-shadow var(--motion-standard);
+}
+
+/* 统一 Codex 风格的分栏图标线条，让收起入口更轻、更接近侧栏本身。 */
+.sidebar-collapse-icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.55;
+}
+
+.sidebar-action-button:hover,
+.sidebar-rail-button:hover {
+  color: var(--color-primary) !important;
+  background: var(--color-navigation-hover) !important;
+  box-shadow: var(--shadow-navigation-hover) !important;
+}
+
+.sidebar-rail {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  padding: 17px 0;
+}
+
+.sidebar-rail-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.sidebar-rail-button {
+  display: inline-flex;
+  width: var(--sidebar-icon-button-size);
+  height: var(--sidebar-icon-button-size);
+  min-width: var(--sidebar-icon-button-size);
+  max-width: var(--sidebar-icon-button-size);
+  flex: 0 0 var(--sidebar-icon-button-size);
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: var(--sidebar-icon-button-radius);
+  color: var(--color-muted) !important;
+  font-size: 18px;
+  aspect-ratio: 1;
+  transition: color var(--motion-standard), box-shadow var(--motion-standard);
+}
+
+.conversation-sidebar-body {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  padding: 0 12px;
+}
+
+.conversation-sidebar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 10px;
+  color: var(--color-text);
+  font-size: 12px;
+}
+
+.conversation-sidebar-heading span {
+  color: var(--color-muted);
+  font-size: 11px;
+}
+
+.conversation-sidebar-list {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  gap: 4px;
+  overflow-y: auto;
+  padding-right: 2px;
+  overscroll-behavior: contain;
+  /* 与右侧消息区统一为弱化滚动条，保持侧栏内容层的视觉连续性。 */
+  scrollbar-color: rgb(36 36 36 / 20%) transparent;
+  scrollbar-width: thin;
+}
+
+.conversation-sidebar-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.conversation-sidebar-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.conversation-sidebar-list::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgb(36 36 36 / 20%);
+  background-clip: content-box;
+}
+
+.conversation-sidebar-list::-webkit-scrollbar-thumb:hover {
+  background: rgb(36 36 36 / 32%);
+  background-clip: content-box;
+}
+
+.sidebar-conversation-item {
+  display: grid;
+  flex: 0 0 auto;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  min-height: 58px;
+  padding: 8px 9px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--color-text);
+  background: transparent;
+  text-align: left;
+  transition: background var(--motion-standard), border-color var(--motion-standard);
+}
+
+.sidebar-conversation-item:hover {
+  border-color: #dddddd;
+  background: #f5f5f5;
+}
+
+.sidebar-conversation-item.is-active {
+  border-color: #cfcfcf;
+  background: #ededed;
+}
+
+.sidebar-conversation-main {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.sidebar-conversation-main strong,
+.sidebar-conversation-main span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-conversation-main strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sidebar-conversation-main span {
+  color: var(--color-muted);
+  font-size: 10px;
+}
+
+.sidebar-conversation-state {
+  color: var(--color-success);
+  font-size: 12px;
+}
+
+.sidebar-conversation-state .ant-tag {
+  margin: 0;
+  padding-inline: 4px;
+  border: 0;
+  color: var(--color-processing);
+  background: #eeeeee;
+  font-size: 9px;
+}
+
+.conversation-sidebar-state {
+  display: grid;
+  min-height: 150px;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  color: var(--color-muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.conversation-sidebar-state .ant-empty {
+  margin: 12px 0;
+}
+
+.conversation-sidebar-state .ant-empty-description {
+  color: var(--color-muted);
+  font-size: 11px;
+}
+
+.conversation-feed-state {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 0 8px;
+  color: var(--color-muted);
+  font-size: 10px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-warning);
+  box-shadow: 0 0 0 4px rgb(102 102 102 / 12%);
+}
+
+.app-main {
+  height: 100vh;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--color-canvas) !important;
+  scrollbar-color: rgb(36 36 36 / 22%) transparent;
+  scrollbar-width: thin;
+}
+
+/* 活动会话把滚动交给消息层，避免输入框随页面内容一起离开视口。 */
+.app-main:has(.agent-page-active) {
+  overflow: hidden;
+}
+
+/* 聊天页的功能入口已经归入侧栏，隐藏无内容的顶部栏，避免形成顶部空白遮挡层。 */
+.app-main:has(.agent-page-active) .app-header {
+  display: none;
+}
+
+/* 主内容区统一承载页面滚动，滚动条贴近窗口右侧并弱化视觉干扰。 */
+.app-main::-webkit-scrollbar {
+  width: 8px;
+}
+
+.app-main::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.app-main::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgb(36 36 36 / 22%);
+  background-clip: content-box;
+}
+
+.app-main::-webkit-scrollbar-thumb:hover {
+  background: rgb(36 36 36 / 34%);
+  background-clip: content-box;
+}
+
+/* 顶部只承担导航定位，不建立独立容器，让它与聊天工作区保持同一背景。 */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  padding: 0 28px;
+  border-bottom: 0;
+  background: var(--color-canvas);
+  line-height: normal;
+}
+
+.app-content {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+.app-content:has(.agent-page-active) {
+  /* 活动会话由自身控制上下布局和滚动，消息层因此可以稳定占满剩余空间。 */
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  min-height: 0;
+  overflow: hidden;
+  flex: 1;
+  padding-inline: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+@media (max-width: 1024px) {
+  .app-sider {
+    position: fixed !important;
+    z-index: 20;
+    width: 292px !important;
+    min-width: 292px !important;
+    max-width: 292px !important;
+    box-shadow: 16px 0 40px rgb(31 35 41 / 12%);
+  }
+
+  .app-sider.ant-layout-sider-collapsed {
+    width: 72px !important;
+    min-width: 72px !important;
+    max-width: 72px !important;
+  }
+
+  .brand-lockup {
+    justify-content: flex-start;
+    padding: 0 18px;
+  }
+
+  .app-content {
+    padding: 24px;
+  }
+
+  .app-content:has(.agent-page-active) {
+    padding-bottom: 0;
+  }
+
+  .mobile-sider-close {
+    display: inline-flex !important;
+  }
+
+  .sidebar-collapse-button {
+    display: none;
+  }
+
+  .mobile-sider-close {
+    margin-left: auto;
+    color: var(--color-muted) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-header {
+    height: 64px;
+    padding: 0 16px;
+  }
+
+  .app-content {
+    padding: 16px;
+  }
+
+  .app-content:has(.agent-page-active) {
+    padding-bottom: 0;
+  }
+}

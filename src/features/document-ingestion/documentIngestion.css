@@ -1,0 +1,146 @@
+.document-stat-grid {
+  margin-block: -8px 0;
+}
+
+.document-stat-card {
+  min-height: 112px;
+}
+
+.document-stat-card .ant-statistic-title {
+  color: var(--color-muted);
+}
+
+.document-stat-card .ant-statistic-content {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.document-table-card {
+  overflow: hidden;
+}
+
+.document-table-toolbar {
+  margin-bottom: 24px;
+}
+
+.document-table-toolbar h4.ant-typography {
+  margin: 0 0 4px;
+  color: var(--color-text);
+}
+
+.document-search-control {
+  width: min(100%, 360px);
+}
+
+.document-search-control .ant-input {
+  min-width: 0;
+}
+
+.document-primary-cell {
+  display: grid;
+  gap: 3px;
+  min-width: 220px;
+}
+
+.document-primary-cell .ant-typography-secondary {
+  max-width: 300px;
+  font-size: 12px;
+}
+
+.document-table-card .ant-table-wrapper {
+  margin-inline: -8px;
+}
+
+.document-table-card .ant-table-thead > tr > th {
+  color: var(--color-muted);
+  background: var(--color-soft-surface);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.chunk-preview-meta {
+  margin-bottom: 24px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-soft-surface);
+}
+
+.chunk-preview-list {
+  display: grid;
+  gap: 14px;
+}
+
+.chunk-preview-item {
+  display: block !important;
+  padding: 16px !important;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-level-1);
+}
+
+.chunk-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.chunk-preview-header > .ant-typography {
+  max-width: 220px;
+  font-size: 11px;
+}
+
+.chunk-content-panel {
+  height: 100%;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: var(--color-panel-surface);
+}
+
+.chunk-retrieval-panel {
+  border-color: var(--color-info-border);
+  background: var(--color-info-surface);
+}
+
+.chunk-panel-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--color-primary) !important;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.chunk-plain-text {
+  max-height: 260px;
+  margin: 0 !important;
+  overflow: auto;
+  color: var(--color-text);
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media (max-width: 768px) {
+  .document-table-toolbar {
+    align-items: flex-start !important;
+    flex-direction: column;
+  }
+
+  .document-search-control {
+    width: 100%;
+  }
+
+  .chunk-preview-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

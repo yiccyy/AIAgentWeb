@@ -1,0 +1,161 @@
+.conversation-page {
+  display: grid;
+  gap: 26px;
+  max-width: var(--content-width);
+  animation: page-enter var(--motion-standard) both;
+}
+
+.conversation-page-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.conversation-page-heading h2.ant-typography {
+  margin: 0 0 6px;
+  color: var(--color-text);
+  font-size: clamp(30px, 4vw, 42px);
+  letter-spacing: -0.055em;
+}
+
+.conversation-page-heading p.ant-typography {
+  max-width: 620px;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.conversation-page-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.conversation-page-toolbar .ant-segmented {
+  padding: 3px;
+  background: var(--color-panel-surface);
+}
+
+.conversation-list {
+  display: grid;
+  gap: 10px;
+}
+
+.conversation-card {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  color: var(--color-text);
+  background: var(--color-surface);
+  box-shadow: 0 4px 12px rgb(32 37 33 / 3%);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--motion-standard), transform var(--motion-standard), box-shadow var(--motion-standard);
+}
+
+.conversation-card:hover {
+  border-color: #c7a79a;
+  box-shadow: var(--shadow-level-1);
+  transform: translateY(-2px);
+}
+
+.conversation-card-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 13px;
+  color: var(--color-primary);
+  background: #f7ece7;
+  font-size: 18px;
+}
+
+.conversation-card-icon.is-problem {
+  color: var(--color-success);
+  background: #e9f0ea;
+}
+
+.conversation-card-main,
+.conversation-card-meta {
+  display: grid;
+  min-width: 0;
+}
+
+.conversation-card-main {
+  gap: 6px;
+}
+
+.conversation-card-title {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversation-card-meta {
+  display: flex;
+  gap: 7px;
+  color: var(--color-muted);
+  font-size: 11px;
+}
+
+.conversation-card-state {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--color-success);
+}
+
+.conversation-card-state .ant-tag {
+  margin: 0;
+  border: 0;
+  color: var(--color-processing);
+  background: #f5eadc;
+  font-size: 10px;
+}
+
+.conversation-list-state {
+  display: grid;
+  min-height: 360px;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 40px;
+  border: 1px dashed #cfcac0;
+  border-radius: var(--radius-large);
+  background: rgb(251 250 247 / 62%);
+}
+
+.conversation-empty-icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border-radius: 16px;
+  color: var(--color-primary);
+  background: #f7ece7;
+  font-size: 22px;
+}
+
+@media (max-width: 768px) {
+  .conversation-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .conversation-page-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
